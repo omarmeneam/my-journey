@@ -1,0 +1,24 @@
+{
+  "schema": "myjourney.campaign.v1",
+  "id": "my-campaign",
+  "version": 1,
+  "title": "My campaign",
+  "book": { "title": "My book", "pdfPages": 100, "pageOffset": 0 },
+  "levels": [
+    { "rank": 1, "cumulativeXp": 0 },
+    { "rank": 2, "cumulativeXp": 100 }
+  ],
+  "parts": [
+    { "id": "part-1", "title": "Part 1" }
+  ],
+  "chapters": [
+    { "id": "ch-1", "partId": "part-1", "number": "1", "title": "Chapter one", "printedStart": 1, "printedEnd": 10 }
+  ],
+  "tasks": [
+    {
+      "id": "ch-1-practice", "chapterId": "ch-1", "title": "Practise chapter one", "kind": "challenge", "printedPage": 10, "bookXp": 50,
+      "verification": "verified",
+      "assessment": { "adapter": "manual-rubric", "params": { "summary": "Describe the exercise here in your own words. This task is self-assessed." } }
+    }
+  ]
+}

@@ -21,7 +21,7 @@ const root = process.cwd();
 const realPdf = join(root, "private-inputs", "C# Player Guide 5th Edition - RB Whitaker.pdf");
 const dataRoot = "C:\\Journey\\My Journey Data";
 const privDir = join(dataRoot, "campaigns-private", "csharp-players-guide-5e");
-const manifest = readFileSync(join(privDir, "campaign.json"), "utf8");
+const manifest = readFileSync(join(privDir, "campaign.v02.json"), "utf8");   // v0.2 manifest: same campaign id and version as v0.1's campaign.json
 const solutions = JSON.parse(readFileSync(join(privDir, "solutions.json"), "utf8"));
 const wrongs = JSON.parse(readFileSync(join(privDir, "wrong_solutions.json"), "utf8"));
 const CID = "csharp-players-guide-5e";
@@ -76,6 +76,8 @@ try {
   check("finishing the story records it (it will not show again)", (await waitFor(async () => (await inv(s, "get_profile")).ok.firstRunDone === true, 6000, "first run saved")) === true);
   await waitFor(() => s.js("return !!document.querySelector('canvas')"), 8000, "room canvas");
   check("the room renders on a canvas in a window (windowed in the sandbox)", await s.exists("canvas"));
+  const mode = (await inv(s, "app_mode")).ok;
+  check("the production build runs WITHOUT the prototype flag, and the v0.2 studio HUD is shown (no silent fallback to the old room)", mode.prototype === false && (await s.exists("[data-testid=hud-status]")) && !(await s.exists("[data-testid=room-fallback-note]")), JSON.stringify(mode));
   await s.shot("room-installed.png");
 
   // ---------------- room movement and PC ----------------
@@ -135,17 +137,19 @@ try {
 
   // ---------------- roadmap, recommended task, lessons ----------------
   const ov = await overview(s);
-  check("the recommended task is the first required, verified task of the book", ov.recommended?.campaignId === CID && !!ov.recommended.taskId, ov.recommended?.taskId);
+  check("the guided loop starts at reading chapter 1 of the book (the unit's first outstanding step)", ov.recommended?.campaignId === CID && ov.recommended.step === "read" && ov.recommended.chapterId === ov.campaigns[0].chapters[0].id, JSON.stringify([ov.recommended?.step, ov.recommended?.chapterId]));
   check("the Part 1 lessons are present with verified titles", ov.campaigns[0].chapters.flatMap((c) => c.lessons).length >= 31 && ov.campaigns[0].chapters.flatMap((c) => c.lessons).every((l) => l.titleVerified));
   const lesson = ov.campaigns[0].chapters.flatMap((c) => c.lessons)[0];
   await openApp(s, "Video Academy");
   await waitFor(() => s.exists(`[data-testid=lesson-${lesson.id}]`), 8000, "lesson rows");
-  check("Video Academy lists lessons with their badges and Open buttons", (await s.js("return document.querySelectorAll('[data-testid^=open-]').length")) >= 31);
+  await s.js("document.querySelector('[data-testid=video-tab-all]').click()");   // v0.2 opens on the current unit; the whole playlist is its own tab
+  await waitFor(async () => (await s.js("return document.querySelectorAll('[data-testid^=open-]').length")) >= 31, 8000, "playlist rows");
+  check("Video Academy lists the whole playlist with its badges and Open buttons", (await s.js("return document.querySelectorAll('[data-testid^=open-]').length")) >= 31);
   const opn = await inv(s, "lesson_open", { campaignId: CID, lessonId: lesson.id });
   check("opening one lesson hands its watch address to the default browser (the only time a browser is opened)", opn.ok === null || opn.ok === undefined || opn.ok === "", JSON.stringify(opn));
   check("an unknown lesson id is refused", !!(await inv(s, "lesson_open", { campaignId: CID, lessonId: "nope" })).err);
   await openApp(s, "Roadmap");
-  check("the Roadmap shows the 7 phases and the recommended task", (await s.js("return document.querySelectorAll('li.phase').length")) === 7 && /Recommended next step/.test(await text(s, "[data-testid=roadmap]")));
+  check("the Roadmap shows the 7 phases and the recommended task", (await s.js("return document.querySelectorAll('li.phase').length")) === 7 && /Current step/.test(await text(s, "[data-testid=roadmap] [data-testid=next-step]")));
   await closeAll(s);
 
   // ---------------- real C# build, run, grading, XP ----------------

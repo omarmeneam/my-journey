@@ -1,0 +1,73 @@
+{
+  "schema": "myjourney.campaign.v1",
+  "id": "demo-console-basics",
+  "version": 1,
+  "title": "Demo: C# Console Basics",
+  "description": "An original book-based example with automatically graded C# tasks. Needs the .NET 10 SDK for the setup and code tasks. Link it to demo-console-basics.pdf.",
+  "book": { "title": "Console Basics (demo booklet)", "edition": "demo", "pdfPages": 7, "pageOffset": 1 },
+  "levels": [
+    { "rank": 1, "cumulativeXp": 0 },
+    { "rank": 2, "cumulativeXp": 75 },
+    { "rank": 3, "cumulativeXp": 200 }
+  ],
+  "parts": [
+    { "id": "part-1", "title": "First programs" }
+  ],
+  "chapters": [
+    { "id": "ch-hello", "partId": "part-1", "number": "1", "title": "Input and output", "printedStart": 1, "printedEnd": 3, "skill": "Console input and output" },
+    { "id": "ch-loops", "partId": "part-1", "number": "2", "title": "Repeating work", "printedStart": 4, "printedEnd": 6, "skill": "Loops" }
+  ],
+  "tasks": [
+    {
+      "id": "setup", "chapterId": "ch-hello", "title": "Check your setup", "kind": "challenge", "printedPage": 1, "bookXp": 25,
+      "verification": "verified",
+      "assessment": { "adapter": "setup", "params": { "summary": "Confirm the .NET SDK is installed and a console project builds and runs.", "checks": ["dotnet-sdk-detected", "console-project-builds-and-runs"] } }
+    },
+    {
+      "id": "greet", "chapterId": "ch-hello", "title": "Greet by name", "kind": "challenge", "printedPage": 3, "bookXp": 50,
+      "prerequisites": ["setup"],
+      "verification": "verified",
+      "assessment": {
+        "adapter": "console-io",
+        "params": {
+          "summary": "Read one line with a name and print exactly Hello, NAME! on its own line. Print nothing else.",
+          "cases": [
+            { "name": "A name", "input": "Sam\n", "expected": "Hello, Sam!" },
+            { "name": "Another name", "input": "Priya\n", "expected": "Hello, Priya!", "hidden": true }
+          ],
+          "hints": ["Console.ReadLine() returns the line the user typed.", "String interpolation lets you put a variable inside the text you print."]
+        }
+      }
+    },
+    {
+      "id": "countdown", "chapterId": "ch-loops", "title": "Countdown", "kind": "challenge", "printedPage": 6, "bookXp": 75,
+      "prerequisites": ["greet"],
+      "verification": "verified",
+      "assessment": {
+        "adapter": "console-io",
+        "params": {
+          "summary": "Read a whole number and print each number from it down to 1, one per line. Use one Console.WriteLine inside a loop.",
+          "cases": [
+            { "name": "From three", "input": "3\n", "expected": "3\n2\n1" },
+            { "name": "From five", "input": "5\n", "expected": "5\n4\n3\n2\n1", "hidden": true }
+          ],
+          "rules": [{ "kind": "invocation-count", "target": "Console.WriteLine", "min": 1, "max": 1 }],
+          "hints": ["Turn the text you read into a number with int.Parse.", "A for loop can count downwards."]
+        }
+      }
+    },
+    {
+      "id": "loops-check", "chapterId": "ch-loops", "title": "Knowledge Check: loops", "kind": "knowledge-check", "printedPage": 6, "bookXp": 25,
+      "verification": "verified",
+      "assessment": {
+        "adapter": "knowledge",
+        "params": {
+          "questions": [
+            { "id": "q1", "type": "true-false", "prompt": "A while loop checks its condition before each pass.", "answer": true },
+            { "id": "q2", "type": "short", "prompt": "Which keyword leaves a loop early?", "accepted": ["break"] }
+          ]
+        }
+      }
+    }
+  ]
+}

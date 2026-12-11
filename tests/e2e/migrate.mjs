@@ -50,6 +50,17 @@ try {
   check("the profile row and the intro flag are unchanged", after.created === before.created && after.firstRun === before.firstRun);
   check("the ledgers are unchanged", JSON.stringify(after.ledgers) === JSON.stringify(before.ledgers), JSON.stringify(after.ledgers));
   check("the saved settings are unchanged", after.settings >= before.settings);
+  // v0.2.0: a verified backup of the pre-upgrade state was written first, with a unique name, beside the database
+  const bdir = join(dataDir, "backups");
+  const baks = existsSync(bdir) ? readdirSync(bdir).filter((f) => f.endsWith(".db")) : [];
+  check("an automatic backup was written before the schema update (one file, no sidecars)", baks.length === 1 && readdirSync(bdir).length === 1, baks.join(","));
+  if (baks.length === 1) {
+    const bk = summary(join(bdir, baks[0]));
+    check("the backup is the pre-upgrade state: same version, same earned ledgers, same profile", bk.version === before.version && JSON.stringify(bk.ledgers) === JSON.stringify(before.ledgers) && bk.created === before.created && bk.settings === before.settings, `${bk.version} vs ${before.version}`);
+    const c = new DatabaseSync(join(bdir, baks[0]), { readOnly: true });
+    check("the backup passes SQLite's integrity check", c.prepare("pragma integrity_check").get().integrity_check === "ok");
+    c.close();
+  }
 } catch (e) {
   check(`unexpected failure: ${e.message}`, false);
   try { await s?.shot("failure.png"); } catch { /* ignore */ }

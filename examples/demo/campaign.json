@@ -1,0 +1,64 @@
+{
+  "schema": "myjourney.campaign.v1",
+  "id": "demo-learning-skills",
+  "version": 1,
+  "title": "Demo: Learning How to Learn",
+  "description": "A short original demo campaign for any learner. Link it to demo-learning-skills.pdf, made by examples/make_demo_pdfs.py or shipped in the demo ZIP of a release.",
+  "book": { "title": "Learning How to Learn (demo booklet)", "edition": "demo", "pdfPages": 14, "pageOffset": 2 },
+  "levels": [
+    { "rank": 1, "cumulativeXp": 0 },
+    { "rank": 2, "cumulativeXp": 50 },
+    { "rank": 3, "cumulativeXp": 150 },
+    { "rank": 4, "cumulativeXp": 300 }
+  ],
+  "parts": [
+    { "id": "part-1", "title": "Study habits that work" }
+  ],
+  "chapters": [
+    { "id": "ch-recall", "partId": "part-1", "number": "1", "title": "Recall beats rereading", "printedStart": 1, "printedEnd": 4, "skill": "Active recall" },
+    { "id": "ch-spacing", "partId": "part-1", "number": "2", "title": "Spacing your practice", "printedStart": 5, "printedEnd": 8, "skill": "Spaced practice" },
+    { "id": "ch-teach", "partId": "part-1", "number": "3", "title": "Explain it to someone", "printedStart": 9, "printedEnd": 12, "skill": "Explaining" }
+  ],
+  "tasks": [
+    {
+      "id": "recall-check", "chapterId": "ch-recall", "title": "Knowledge Check: recall", "kind": "knowledge-check", "printedPage": 4, "bookXp": 50,
+      "verification": "verified",
+      "assessment": {
+        "adapter": "knowledge",
+        "params": {
+          "summary": "Three quick questions on chapter 1.",
+          "questions": [
+            { "id": "q1", "type": "true-false", "prompt": "Rereading a page usually feels more useful than it is.", "answer": true },
+            { "id": "q2", "type": "choice", "prompt": "Which is an example of active recall?", "options": ["Highlighting a paragraph", "Closing the book and writing what you remember", "Copying a page word for word"], "correct": 1 },
+            { "id": "q3", "type": "short", "prompt": "One word for bringing something back from memory without looking.", "accepted": ["recall", "retrieval", "remembering"] }
+          ]
+        }
+      }
+    },
+    {
+      "id": "spacing-check", "chapterId": "ch-spacing", "title": "Knowledge Check: spacing", "kind": "knowledge-check", "printedPage": 8, "bookXp": 50,
+      "verification": "verified",
+      "assessment": {
+        "adapter": "knowledge",
+        "params": {
+          "summary": "Two questions on chapter 2.",
+          "questions": [
+            { "id": "q1", "type": "true-false", "prompt": "Five short sessions across a week usually stick better than one long session of the same total length.", "answer": true },
+            { "id": "q2", "type": "choice", "prompt": "When is a good time to review something you just learned?", "options": ["Only the night before you need it", "After a gap, then again after a longer gap", "Never, if it felt easy"], "correct": 1 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "teach-it-back", "chapterId": "ch-teach", "title": "Boss: teach it back", "kind": "boss", "printedPage": 11, "bookXp": 100,
+      "verification": "verified",
+      "assessment": {
+        "adapter": "manual-rubric",
+        "params": {
+          "summary": "Pick one idea from this booklet and explain it, out loud or in writing, to someone who has not read it. This task is self-assessed.",
+          "reflection": { "prompt": "Where did your explanation get stuck, and what will you review because of it?" }
+        }
+      }
+    }
+  ]
+}

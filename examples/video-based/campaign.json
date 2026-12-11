@@ -1,0 +1,45 @@
+{
+  "schema": "myjourney.campaign.v1",
+  "id": "demo-video-course",
+  "version": 1,
+  "title": "Demo: a video-based course",
+  "description": "A video-first example. The schema requires a book and page ranges, so they hold placeholders and no PDF is needed. Videos are MIT OpenCourseWare lectures on YouTube; the app stores only their ids.",
+  "book": { "title": "No book: video course", "pdfPages": 10, "pageOffset": 0 },
+  "levels": [
+    { "rank": 1, "cumulativeXp": 0 },
+    { "rank": 2, "cumulativeXp": 50 },
+    { "rank": 3, "cumulativeXp": 150 }
+  ],
+  "parts": [
+    { "id": "part-1", "title": "Getting started with computation" }
+  ],
+  "chapters": [
+    { "id": "unit-computation", "partId": "part-1", "number": "1", "title": "What is computation", "printedStart": 1, "printedEnd": 1, "skill": "Computational thinking" },
+    { "id": "unit-branching", "partId": "part-1", "number": "2", "title": "Branching and iteration", "printedStart": 2, "printedEnd": 2, "skill": "Control flow" }
+  ],
+  "lessons": [
+    { "id": "lec-1", "chapterIds": ["unit-computation"], "title": "1. What is Computation?", "videoId": "nykOeWgQcHM", "titleVerified": false, "mapping": "verified", "role": "required" },
+    { "id": "lec-2", "chapterIds": ["unit-branching"], "title": "2. Branching and Iteration", "videoId": "0jljZRnHwOI", "titleVerified": false, "mapping": "verified", "role": "required" },
+    { "id": "lec-3", "chapterIds": ["unit-branching"], "title": "3. String Manipulation, Guess and Check, Approximations, Bisection", "videoId": "SE4P7IVCunE", "titleVerified": false, "mapping": "inferred", "role": "supplementary" }
+  ],
+  "tasks": [
+    {
+      "id": "computation-notes", "chapterId": "unit-computation", "title": "Summarise lecture 1", "kind": "challenge", "printedPage": 1, "bookXp": 50,
+      "verification": "verified",
+      "assessment": { "adapter": "manual-rubric", "params": { "summary": "Write a short summary of the lecture in your own words, in Notes or on paper. Self-assessed." } }
+    },
+    {
+      "id": "branching-check", "chapterId": "unit-branching", "title": "Knowledge Check: branching and loops", "kind": "knowledge-check", "printedPage": 2, "bookXp": 50,
+      "verification": "verified",
+      "assessment": {
+        "adapter": "knowledge",
+        "params": {
+          "questions": [
+            { "id": "q1", "type": "true-false", "prompt": "A branch lets a program choose which statements to run.", "answer": true },
+            { "id": "q2", "type": "choice", "prompt": "Which construct repeats work while a condition stays true?", "options": ["An if statement", "A while loop", "A comment"], "correct": 1 }
+          ]
+        }
+      }
+    }
+  ]
+}

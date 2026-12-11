@@ -1,6 +1,6 @@
 # License and provenance inventory
 
-Updated at every dependency or asset addition. Direct dependencies only; transitive licenses are checked at M8 with `cargo` and `npm` license tooling.
+Updated at every dependency or asset addition. This table covers direct dependencies and assets. Every package linked into the application, direct or transitive, is listed with its licence text in [THIRD-PARTY-NOTICES.txt](../THIRD-PARTY-NOTICES.txt). The licences below apply to the third-party components only. No open-source licence has been assigned to the original My Journey source code or artwork.
 
 | Component | Version | License | Notes |
 |---|---|---|---|
@@ -10,15 +10,22 @@ Updated at every dependency or asset addition. Direct dependencies only; transit
 | TypeScript | 5.9.3 | Apache-2.0 | dev only |
 | ESLint / typescript-eslint | 10.16 / 8.74 | MIT | dev only |
 | Rust toolchain | 1.100.1 | MIT or Apache-2.0 | |
-| Default Tauri app icons (`src-tauri/icons`) | generated | Tauri project, MIT/Apache-2.0 | **Placeholder; replaced by original icon before release (M4)** |
+| Phaser | 4.2.1 | MIT | |
+| Monaco Editor | 0.58.0 | MIT | Its codicon icon font is CC BY 4.0 (Microsoft) |
+| PDF.js (`pdfjs-dist`) | 6.5.438 | Apache-2.0 | |
+| xterm.js and fit add-on | 6.0.0 / 0.11.0 | MIT | |
+| DOMPurify (through Monaco, pinned) | 3.5.1 | MPL-2.0 or Apache-2.0 | Used under Apache-2.0 |
+| SQLite (bundled by `rusqlite`) | as built | Public domain | |
+| `cssparser`, `cssparser-macros`, `dtoa-short`, `option-ext`, `selectors` (through Tauri) | see notices | MPL-2.0 | Unmodified |
+| App icon (`src-tauri/icons`) | generated | Original, owner's project | Drawn by `tools/icon/make_icon.py` |
 
-Art assets: none yet. Planned: original programmatic pixel art (generator in `tools/art`); any third-party asset must be CC0/OFL or equivalent and logged here with source URL and license text before use.
-Book content: the owner's personal PDF is referenced locally and never committed or redistributed.
+Any third-party asset must be CC0, OFL or equivalent and be logged here with its source before use.
+Book content: books are referenced from the user's own disk and never committed or redistributed. The demo booklets and campaigns under `examples/` are original text written for this project; the video example stores only YouTube video ids and lecture titles of MIT OpenCourseWare lectures.
 
 ## v0.2 art pipeline (added 2026-12-07)
 | Component | Use | Licence | Notes |
 |---|---|---|---|
-| Blender 4.5.17 LTS (portable, `C:\Journey\My Journey Data\_tools`) | Offline rendering and scripted modelling, development only, not shipped | GPL-3.0 (tool) | zip SHA-256 `282b9bfc14065d6341c0d70d83992f80bde09d99e0099bff260c94bbec93803d` from download.blender.org |
+| Blender 4.5.17 LTS (portable) | Offline rendering and scripted modelling, development only, not shipped | GPL-3.0 (tool) | zip SHA-256 `282b9bfc14065d6341c0d70d83992f80bde09d99e0099bff260c94bbec93803d` from download.blender.org |
 | Poly Haven models and textures | Props and surface materials baked into rendered sprites | CC0 1.0 | Each asset, author and file hash in `tools/art3d/sources.lock.json`; the rendered sprites are derivative art, the source files are not distributed |
 | Scripted props, screens, avatar | Original | Owner's project | `tools/art3d/scripts` |
 | Fonts: IBM Plex Sans, IBM Plex Sans Condensed, JetBrains Mono (npm `@fontsource/*` 5.x, Latin subsets, bundled by Vite) | UI, headings, code | SIL OFL 1.1 | Added in V2. Each package carries its own OFL text in `node_modules`; no font is loaded from the network. |
