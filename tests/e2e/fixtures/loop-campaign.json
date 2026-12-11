@@ -1,0 +1,168 @@
+{
+ "schema": "myjourney.campaign.v1",
+ "id": "loop-synthetic",
+ "version": 1,
+ "title": "Loop Synthetic (test fixture)",
+ "description": "Original test campaign for the guided learning loop. It maps to no real book.",
+ "book": {
+  "title": "Synthetic Loop Book",
+  "edition": "test",
+  "pdfPages": 40,
+  "pageOffset": 4
+ },
+ "levels": [
+  {
+   "rank": 1,
+   "cumulativeXp": 0
+  },
+  {
+   "rank": 2,
+   "cumulativeXp": 100
+  },
+  {
+   "rank": 3,
+   "cumulativeXp": 300
+  }
+ ],
+ "parts": [
+  {
+   "id": "part-1",
+   "title": "Loop"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "ch-1",
+   "partId": "part-1",
+   "number": "1",
+   "title": "First",
+   "printedStart": 1,
+   "printedEnd": 10
+  },
+  {
+   "id": "ch-2",
+   "partId": "part-1",
+   "number": "2",
+   "title": "Second",
+   "printedStart": 11,
+   "printedEnd": 20
+  }
+ ],
+ "tasks": [
+  {
+   "id": "l-q1",
+   "chapterId": "ch-1",
+   "title": "Loop quiz one",
+   "kind": "knowledge-check",
+   "printedPage": 3,
+   "bookXp": 100,
+   "verification": "verified",
+   "assessment": {
+    "adapter": "knowledge",
+    "params": {
+     "questions": [
+      {
+       "id": "q1",
+       "type": "true-false",
+       "prompt": "The sky in this test is green.",
+       "answer": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "l-q2",
+   "chapterId": "ch-2",
+   "title": "Loop quiz two",
+   "kind": "knowledge-check",
+   "printedPage": 12,
+   "bookXp": 20,
+   "verification": "verified",
+   "assessment": {
+    "adapter": "knowledge",
+    "params": {
+     "questions": [
+      {
+       "id": "q1",
+       "type": "true-false",
+       "prompt": "The sky in this test is green.",
+       "answer": false
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "lessons": [
+  {
+   "id": "l-req",
+   "chapterIds": [
+    "ch-1"
+   ],
+   "title": "Fixture l-req",
+   "videoId": "CCCCCCCCCCC",
+   "playlistId": "PLfixture0000000000",
+   "playlistPosition": 1,
+   "durationText": "5:00",
+   "durationSeconds": 300,
+   "titleVerified": true,
+   "mapping": "inferred",
+   "role": "required",
+   "availability": "available",
+   "rationale": "Fixture placement."
+  },
+  {
+   "id": "l-shared",
+   "chapterIds": [
+    "ch-1",
+    "ch-2"
+   ],
+   "title": "Fixture l-shared",
+   "videoId": "DDDDDDDDDDD",
+   "playlistId": "PLfixture0000000000",
+   "playlistPosition": 2,
+   "durationText": "5:00",
+   "durationSeconds": 300,
+   "titleVerified": true,
+   "mapping": "inferred",
+   "role": "required",
+   "availability": "available",
+   "rationale": "Fixture placement."
+  },
+  {
+   "id": "l-sup",
+   "chapterIds": [
+    "ch-1"
+   ],
+   "title": "Fixture l-sup",
+   "videoId": "EEEEEEEEEEE",
+   "playlistId": "PLfixture0000000000",
+   "playlistPosition": 3,
+   "durationText": "5:00",
+   "durationSeconds": 300,
+   "titleVerified": true,
+   "mapping": "inferred",
+   "role": "supplementary",
+   "availability": "available",
+   "rationale": "Fixture placement."
+  },
+  {
+   "id": "l-def",
+   "chapterIds": [
+    "ch-1"
+   ],
+   "title": "Fixture l-def",
+   "videoId": "FFFFFFFFFFF",
+   "playlistId": "PLfixture0000000000",
+   "playlistPosition": 4,
+   "durationText": "5:00",
+   "durationSeconds": 300,
+   "titleVerified": true,
+   "mapping": "inferred",
+   "role": "required",
+   "availability": "deferred",
+   "rationale": "Fixture placement."
+  }
+ ]
+}

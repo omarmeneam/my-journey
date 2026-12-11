@@ -1,0 +1,38 @@
+{
+  "schema": "myjourney.campaign.v1",
+  "id": "sample-synthetic",
+  "version": 1,
+  "title": "Sample Synthetic Campaign",
+  "description": "An original test campaign for the importer, reader and engine. It maps to a generated 40-page test PDF, not to any real book.",
+  "book": { "title": "Synthetic Test Book", "edition": "test", "pdfPages": 40, "pageOffset": 4 },
+  "levels": [
+    { "rank": 1, "cumulativeXp": 0 },
+    { "rank": 2, "cumulativeXp": 100 },
+    { "rank": 3, "cumulativeXp": 300 }
+  ],
+  "parts": [
+    { "id": "part-1", "title": "Warm-up" },
+    { "id": "part-2", "title": "Practice" }
+  ],
+  "chapters": [
+    { "id": "ch-1", "partId": "part-1", "number": "1", "title": "First Steps", "printedStart": 1, "printedEnd": 10 },
+    { "id": "ch-2", "partId": "part-1", "number": "2", "title": "Second Steps", "printedStart": 11, "printedEnd": 20, "endDerived": true },
+    { "id": "ch-3", "partId": "part-2", "number": "3", "title": "Going Further", "printedStart": 21, "printedEnd": 30 },
+    { "id": "ch-a", "partId": "part-2", "number": "A", "title": "Bonus Tools", "printedStart": 31, "printedEnd": 36 }
+  ],
+  "tasks": [
+    { "id": "ch-1-check", "chapterId": "ch-1", "title": "Knowledge Check: Basics", "kind": "knowledge-check", "printedPage": 4, "bookXp": 25,
+      "assessment": { "adapter": "knowledge" }, "verification": "verified" },
+    { "id": "ch-1-echo", "chapterId": "ch-1", "title": "Echo Machine", "kind": "challenge", "printedPage": 8, "bookXp": 50,
+      "prerequisites": ["ch-1-check"],
+      "assessment": { "adapter": "console-io", "params": { "cases": [ { "input": "hi", "expected": "hi" } ] } }, "verification": "verified" },
+    { "id": "ch-2-sum", "chapterId": "ch-2", "title": "Adding Machine", "kind": "challenge", "printedPage": 15, "bookXp": 100,
+      "prerequisites": ["ch-1-echo"], "assessment": { "adapter": "console-io" }, "verification": "inferred" },
+    { "id": "ch-3-boss", "chapterId": "ch-3", "title": "The Synthetic Boss", "kind": "boss", "printedPage": 28, "bookXp": 200,
+      "prerequisites": ["ch-2-sum"], "assessment": { "adapter": "manual-rubric" }, "verification": "verified" },
+    { "id": "ch-3-mystery", "chapterId": "ch-3", "title": "Mystery Reward", "kind": "expansion", "printedPage": 29, "bookXp": null,
+      "required": false, "assessment": { "adapter": "unmapped" }, "verification": "unverified", "note": "XP not printed; flagged for review." },
+    { "id": "ch-a-tools", "chapterId": "ch-a", "title": "Tool Check", "kind": "knowledge-check", "printedPage": 33, "bookXp": 25,
+      "required": false, "assessment": { "adapter": "setup" }, "verification": "verified" }
+  ]
+}

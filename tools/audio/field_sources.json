@@ -1,0 +1,11 @@
+[
+ {"out": "amb_rec1", "name": "Rain against the window (recording)", "file": "Rain_against_the_window.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Rain_against_the_window.ogg", "author": "cori", "license": "Public domain",
+  "sha256": "85be295e9936fbf003ae5dbc0e106b77e60854ea4b19bfb7b232420f291a737e"},
+ {"out": "amb_rec2", "name": "Light rain, distant thunder (recording)", "file": "Light_Rain_Distant_Thunder_July_5th_2016.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:Light_Rain_Distant_Thunder_July_5th_2016.wav", "author": "kvgarlic", "license": "CC0 1.0",
+  "sha256": "aa85a4aa26b261b8d8d9da52df3cb1c7f09aa86f5253e835ff5e15513e2451cb"},
+ {"out": "amb_rec3", "name": "Rainy street outside (recording)", "file": "Urban_Street_on_a_Rainy_Afternoon.flac", "excerpt": 100,
+  "page": "https://commons.wikimedia.org/wiki/File:Urban_Street_on_a_Rainy_Afternoon.flac", "author": "Extemporalist", "license": "CC0 1.0",
+  "sha256": "ef0511593b1bb0ba47d5c5dafd83eb07ba854b5a65fd5d41b8c76a1b3ff2c22a"}
+]

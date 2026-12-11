@@ -1,0 +1,68 @@
+[package]
+name = "my-journey"
+version = "0.2.0"
+description = "My Journey: offline-first RPG study workspace"
+authors = ["Omar"]
+license = ""
+repository = ""
+edition = "2024"
+rust-version = "1.92"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+name = "my_journey_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8.0", features = [] }
+
+[dependencies]
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+log = "0.4"
+tauri = { version = "2.13.0", features = [] }
+tauri-plugin-log = "2"
+tauri-plugin-dialog = "2"
+regex = "1"
+url = "2"
+roxmltree = "0.21"
+rusqlite = { version = "0.43.0", features = ["bundled", "backup"] }
+portable-pty = "0.9.0"
+zip = { version = "9.9.0", default-features = false, features = ["deflate"] }
+sha2 = "0.11.3"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# Keep the debug build small: disk is tight on this machine (see docs/PROGRESS.md).
+[profile.dev]
+debug = "line-tables-only"
+[profile.dev.package."*"]
+debug = false
+
+[target.'cfg(windows)'.dependencies.windows-sys]
+version = "0.101"
+features = [
+  "Win32_Foundation",
+  "Win32_Security",
+  "Win32_Security_Authorization",
+  "Win32_Security_Isolation",
+  "Win32_Storage_FileSystem",
+  "Win32_System_JobObjects",
+  "Win32_System_Pipes",
+  "Win32_System_Threading",
+  "Win32_System_IO",
+  "Win32_System_Console",
+  "Win32_System_ProcessStatus",
+  "Win32_System_Com",
+  "Win32_UI_Shell",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_System_StationsAndDesktops",
+  "Win32_System_SystemInformation",
+  "Win32_UI_WindowsAndMessaging",
+]

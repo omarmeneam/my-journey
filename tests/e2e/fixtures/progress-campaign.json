@@ -1,0 +1,175 @@
+{
+ "schema": "myjourney.campaign.v1",
+ "id": "progress-synthetic",
+ "version": 1,
+ "title": "Progress Synthetic (test fixture)",
+ "description": "Original test campaign for Code Studio, the runner and the graders. It maps to no real book.",
+ "book": {
+  "title": "Synthetic Test Book",
+  "edition": "test",
+  "pdfPages": 40,
+  "pageOffset": 4
+ },
+ "levels": [
+  {
+   "rank": 1,
+   "cumulativeXp": 0
+  },
+  {
+   "rank": 2,
+   "cumulativeXp": 100
+  },
+  {
+   "rank": 3,
+   "cumulativeXp": 300
+  }
+ ],
+ "parts": [
+  {
+   "id": "part-1",
+   "title": "Practice"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "ch-1",
+   "partId": "part-1",
+   "number": "1",
+   "title": "Basics",
+   "printedStart": 1,
+   "printedEnd": 10,
+   "skill": "Fixture basics"
+  },
+  {
+   "id": "ch-2",
+   "partId": "part-1",
+   "number": "2",
+   "title": "Challenges",
+   "printedStart": 11,
+   "printedEnd": 20,
+   "skill": "Fixture next"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "p-q1",
+   "chapterId": "ch-1",
+   "title": "First quiz",
+   "kind": "knowledge-check",
+   "printedPage": 3,
+   "bookXp": 250,
+   "verification": "verified",
+   "assessment": {
+    "adapter": "knowledge",
+    "params": {
+     "questions": [
+      {
+       "id": "q1",
+       "type": "true-false",
+       "prompt": "The sky in this test is green.",
+       "answer": false
+      },
+      {
+       "id": "q2",
+       "type": "short",
+       "prompt": "Name the platform C# runs on.",
+       "accepted": [
+        ".net",
+        "dotnet",
+        "dot net"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "p-q2",
+   "chapterId": "ch-2",
+   "title": "Second quiz",
+   "kind": "knowledge-check",
+   "printedPage": 12,
+   "bookXp": 20,
+   "verification": "verified",
+   "assessment": {
+    "adapter": "knowledge",
+    "params": {
+     "questions": [
+      {
+       "id": "q1",
+       "type": "true-false",
+       "prompt": "The sky in this test is green.",
+       "answer": false
+      },
+      {
+       "id": "q2",
+       "type": "short",
+       "prompt": "Name the platform C# runs on.",
+       "accepted": [
+        ".net",
+        "dotnet",
+        "dot net"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "p-q3",
+   "chapterId": "ch-2",
+   "title": "Unverified quiz",
+   "kind": "knowledge-check",
+   "printedPage": 13,
+   "bookXp": 30,
+   "verification": "inferred",
+   "assessment": {
+    "adapter": "knowledge",
+    "params": {
+     "questions": [
+      {
+       "id": "q1",
+       "type": "true-false",
+       "prompt": "The sky in this test is green.",
+       "answer": false
+      },
+      {
+       "id": "q2",
+       "type": "short",
+       "prompt": "Name the platform C# runs on.",
+       "accepted": [
+        ".net",
+        "dotnet",
+        "dot net"
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "lessons": [
+  {
+   "id": "lesson-a",
+   "chapterIds": [
+    "ch-1"
+   ],
+   "title": "Fixture lesson A",
+   "videoId": "AAAAAAAAAAA",
+   "playlistId": "PLfixture0000000000",
+   "durationText": "5:00",
+   "titleVerified": true,
+   "mapping": "inferred"
+  },
+  {
+   "id": "lesson-b",
+   "chapterIds": [
+    "ch-1"
+   ],
+   "title": "Fixture lesson B",
+   "videoId": "BBBBBBBBBBB",
+   "titleVerified": false,
+   "mapping": "verified"
+  }
+ ]
+}

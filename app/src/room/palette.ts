@@ -1,0 +1,20 @@
+/** One shared palette keeps the whole scene coherent. Cozy wood and lamp light, restrained cyberpunk accents. */
+export const C = {
+  ink: "#12101a",
+  floorA: "#8d5e3d", floorB: "#835636", floorGap: "#5f3b26", floorHi: "#a06c47",
+  wallTop: "#3e5b74", wallTopHi: "#4a6a84", wallStripe: "#37536b",
+  wainscot: "#5c3d2b", wainscotHi: "#704a34", trim: "#2b1d15",
+  deskTop: "#c38a54", deskSide: "#a06a3f", deskDark: "#6e4528",
+  metal: "#5b6478", metalDark: "#3a4052", metalHi: "#8791a8",
+  screen: "#16324a", screenGlow: "#6ee7ff", screenLine: "#3fb8d6",
+  neonCyan: "#35e0ff", neonMagenta: "#ff4fd8",
+  lamp: "#ffcf7a", lampDeep: "#f0a24b",
+  leaf: "#3f8f55", leafDark: "#2c6b40", leafHi: "#62b574", pot: "#b5593d", potDark: "#8a4029",
+  skin: "#b98058", skinShade: "#a06c47", hair: "#1d1618", hairHi: "#33282c",
+  tee: "#1c1c24", teeHi: "#2c2c37", pants: "#25252e", pantsHi: "#33333f", shoe: "#101014", sole: "#8a8a95",
+  watch: "#cfd3dc", paper: "#e9e4d6", paperDark: "#c9c1ac",
+  rug: "#6b2f3a", rugEdge: "#8c4452", rugInner: "#4f2330",
+  glassDay: "#8fd0f0", glassNight: "#0c1630", glassDawn: "#f2b27a", frame: "#2e2018",
+  owl: "#8b6a4a", owlLight: "#b79470", owlDark: "#5d4630", owlEye: "#35e0ff",
+  bookRed: "#b4443c", bookBlue: "#3b6bb5", bookGreen: "#4a8f5a", bookYellow: "#d8b04a",
+} as const;

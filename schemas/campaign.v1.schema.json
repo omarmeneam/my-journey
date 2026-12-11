@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "myjourney.campaign.v1",
+  "title": "My Journey campaign manifest v1",
+  "description": "Documentation and editor schema. The Rust validator (src-tauri/src/campaign.rs) is authoritative and also checks references, page ranges, overlaps, cycles and params contents.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "version", "title", "book", "levels", "parts", "chapters", "tasks"],
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,79}$" },
+    "text": { "type": "string", "minLength": 1, "maxLength": 300 }
+  },
+  "properties": {
+    "schema": { "const": "myjourney.campaign.v1" },
+    "id": { "$ref": "#/$defs/id" },
+    "version": { "type": "integer", "minimum": 1 },
+    "title": { "$ref": "#/$defs/text" },
+    "description": { "type": "string", "maxLength": 1000 },
+    "book": {
+      "type": "object", "additionalProperties": false, "required": ["title", "pdfPages", "pageOffset"],
+      "properties": {
+        "title": { "$ref": "#/$defs/text" },
+        "edition": { "type": "string" },
+        "pdfPages": { "type": "integer", "minimum": 1, "maximum": 5000 },
+        "pageOffset": { "type": "integer", "minimum": -1000, "maximum": 1000, "description": "PDF page = printed page + pageOffset" }
+      }
+    },
+    "levels": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["rank", "cumulativeXp"],
+        "properties": { "rank": { "type": "integer", "minimum": 1 }, "cumulativeXp": { "type": "integer", "minimum": 0 } }
+      }
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "title"],
+        "properties": { "id": { "$ref": "#/$defs/id" }, "title": { "$ref": "#/$defs/text" } }
+      }
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "partId", "number", "title", "printedStart", "printedEnd"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" }, "partId": { "$ref": "#/$defs/id" },
+          "number": { "type": "string", "minLength": 1, "maxLength": 8 },
+          "title": { "$ref": "#/$defs/text" },
+          "printedStart": { "type": "integer", "minimum": 0 }, "printedEnd": { "type": "integer", "minimum": 0 },
+          "endDerived": { "type": "boolean" },
+          "skill": { "$ref": "#/$defs/text", "description": "Skill-tree skill this chapter builds; chapters sharing a name are grouped, in book order." }
+        }
+      }
+    },
+    "playlistAudit": {
+      "type": "object", "additionalProperties": false, "required": ["reported", "listed", "checkedOn"],
+      "description": "What the playlist audit found: items the source reported and items it listed. The difference is unresolved content, shown and labelled, never counted.",
+      "properties": { "reported": { "type": "integer", "minimum": 0, "maximum": 5000 }, "listed": { "type": "integer", "minimum": 0, "maximum": 5000 }, "checkedOn": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" } }
+    },
+    "lessons": {
+      "type": "array", "maxItems": 500, "description": "Video lessons. Only ids are stored; the app builds the https://www.youtube.com/watch address itself.",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "chapterIds", "title", "videoId", "titleVerified", "mapping"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "chapterIds": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" } },
+          "title": { "$ref": "#/$defs/text" },
+          "videoId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{11}$" },
+          "playlistId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$" },
+          "durationText": { "type": "string", "maxLength": 16 },
+          "titleVerified": { "type": "boolean" },
+          "mapping": { "enum": ["verified", "inferred", "unverified"] },
+          "playlistPosition": { "type": "integer", "minimum": 1, "maximum": 5000, "description": "Position in the audited playlist. Unique per playlist." },
+          "durationSeconds": { "type": "integer", "minimum": 1, "maximum": 86400, "description": "Only when read from a source, never estimated." },
+          "role": { "enum": ["required", "supplementary"], "default": "required", "description": "Required lessons are part of their chapter's unit (placed in the earliest listed chapter; later chapters show a review). Supplementary lessons are optional quests." },
+          "availability": { "enum": ["available", "deferred"], "default": "available", "description": "Deferred = could not be checked at audit time: never counted as watched, never blocks." },
+          "rationale": { "$ref": "#/$defs/text", "description": "One short original sentence on the placement." }
+        }
+      }
+    },
+    "tasks": {
+      "type": "array", "maxItems": 2000,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "chapterId", "title", "kind", "printedPage", "bookXp", "assessment", "verification"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" }, "chapterId": { "$ref": "#/$defs/id" },
+          "title": { "$ref": "#/$defs/text" },
+          "kind": { "enum": ["knowledge-check", "challenge", "boss", "core-game", "expansion"] },
+          "printedPage": { "type": "integer", "minimum": 0 },
+          "bookXp": { "type": ["integer", "null"], "minimum": 0, "description": "null = not printed or unreadable; never guessed" },
+          "required": { "type": "boolean", "default": true },
+          "prerequisites": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+          "assessment": {
+            "type": "object", "additionalProperties": false, "required": ["adapter"],
+            "properties": {
+              "adapter": { "enum": ["knowledge", "setup", "console-io", "source-check", "unit-test", "manual-rubric", "free-form", "unmapped"] },
+              "params": { "type": "object", "description": "Adapter parameters. No commands, scripts, paths or URLs." }
+            }
+          },
+          "verification": { "enum": ["verified", "inferred", "unverified"] },
+          "note": { "type": "string", "maxLength": 1000 }
+        }
+      }
+    }
+  }
+}

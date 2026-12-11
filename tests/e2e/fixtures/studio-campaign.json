@@ -1,0 +1,37 @@
+{
+  "schema": "myjourney.campaign.v1",
+  "id": "studio-synthetic",
+  "version": 1,
+  "title": "Studio Synthetic Campaign",
+  "description": "Original test campaign for Code Studio, the runner and the graders. It maps to no real book.",
+  "book": { "title": "Synthetic Test Book", "edition": "test", "pdfPages": 40, "pageOffset": 4 },
+  "levels": [ { "rank": 1, "cumulativeXp": 0 }, { "rank": 2, "cumulativeXp": 100 } ],
+  "parts": [ { "id": "part-1", "title": "Practice" } ],
+  "chapters": [
+    { "id": "ch-1", "partId": "part-1", "number": "1", "title": "Basics", "printedStart": 1, "printedEnd": 10 },
+    { "id": "ch-2", "partId": "part-1", "number": "2", "title": "Challenges", "printedStart": 11, "printedEnd": 20 }
+  ],
+  "tasks": [
+    { "id": "s-quiz", "chapterId": "ch-1", "title": "Quiz: what is it", "kind": "knowledge-check", "printedPage": 3, "bookXp": 25, "verification": "verified",
+      "assessment": { "adapter": "knowledge", "params": { "questions": [
+        { "id": "q1", "type": "true-false", "prompt": "The sky in this test is green.", "answer": false },
+        { "id": "q2", "type": "short", "prompt": "Name the platform C# runs on.", "accepted": [".net", "dotnet", "dot net"] } ] } } },
+    { "id": "s-setup", "chapterId": "ch-1", "title": "Set up your machine", "kind": "challenge", "printedPage": 4, "bookXp": 75, "verification": "verified",
+      "assessment": { "adapter": "setup", "params": { "checks": ["dotnet-sdk-detected", "console-project-builds-and-runs"], "summary": "Have the SDK and prove a console project builds and runs." } } },
+    { "id": "s-greeter", "chapterId": "ch-1", "title": "Greet the queue", "kind": "challenge", "printedPage": 6, "bookXp": 50, "verification": "verified",
+      "assessment": { "adapter": "console-io", "params": {
+        "summary": "Print a ready message, ask a name, read it, print a confirmation with the name.",
+        "hints": ["Think about the order: print, then read, then print again.", "Console.ReadLine gives you the text the user typed."],
+        "cases": [
+          { "name": "short name", "input": "RB", "expected": "The kettle is on.\nWho is the tea for?\nNoted: RB gets tea." },
+          { "name": "hidden one", "input": "Zebulon Quux", "expected": "The kettle is on.\nWho is the tea for?\nNoted: Zebulon Quux gets tea.", "hidden": true } ] } } },
+    { "id": "s-boss", "chapterId": "ch-2", "title": "The Doubling Boss", "kind": "boss", "printedPage": 18, "bookXp": 250, "verification": "verified",
+      "assessment": { "adapter": "console-io", "params": {
+        "summary": "Read a whole number and print twice its value.",
+        "hints": ["Parse the text into a number first."],
+        "reference": "Turn the typed text into an int, multiply it by two, print the result.",
+        "cases": [ { "input": "21", "expected": "42" }, { "input": "5", "expected": "10" } ] } } },
+    { "id": "s-rubric", "chapterId": "ch-2", "title": "Write a short reflection", "kind": "challenge", "printedPage": 19, "bookXp": 30, "verification": "verified",
+      "assessment": { "adapter": "manual-rubric", "params": { "summary": "Write three sentences about what you learned." } } }
+  ]
+}
