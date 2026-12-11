@@ -47,7 +47,7 @@ Specific to C#: automatic code grading, the setup check, the code studio's build
 
 ## Download and install
 
-1. Open the [Releases page](../../releases).
+1. Open the [Releases page](https://github.com/omarmeneam/my-journey/releases).
 2. Under **v0.2.0**, download `My.Journey_0.2.0_x64-setup.exe` (about 15 MB). The optional `my-journey-demo.zip` holds the example campaigns and their two demo PDFs.
 3. Verify the download (below), then run the installer. It installs for your user account only and does not need administrator rights.
 4. Start **My Journey** from the Start menu.
@@ -219,7 +219,7 @@ Layout: `app/` is the frontend (`app/src/engine/` holds the tested rules), `src-
 
 ## Feedback
 
-Open a [GitHub issue](../../issues). Please include:
+Open a [GitHub issue](https://github.com/omarmeneam/my-journey/issues). Please include:
 
 - the app version (0.2.0) and your Windows version,
 - what you did, step by step, what you expected and what happened,

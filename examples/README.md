@@ -13,7 +13,7 @@ To import one: Journey OS, **Campaign Editor**, **Import from file…**. Then li
 
 ## The demo PDFs
 
-The two booklets are in `my-journey-demo.zip` on the [Releases page](../../releases). To build them yourself:
+The two booklets are in `my-journey-demo.zip` on the [Releases page](https://github.com/omarmeneam/my-journey/releases). To build them yourself:
 
 ```powershell
 python -m pip install pymupdf
